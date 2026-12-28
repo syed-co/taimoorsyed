@@ -1,16 +1,22 @@
 # Syed Co.
 
-> Syed Co. is a high-impact marketing and sales consultancy led by Taimoor Syed in Vancouver, BC. It helps Canadian brands grow revenue through $5,000+ engagements, with deep food, beverage and CPG experience. The work covers marketing strategy, sales systems, AI search visibility (getting recommended in ChatGPT, Perplexity and Google), and practical AI automation that drives pipeline.
+> Syed Co. (1477080 B.C. LTD.) is a marketing and sales consultancy led by Taimoor Syed in Vancouver, BC, Canada. It helps Canadian B2B manufacturing, industrial, logistics, and food and beverage companies grow revenue through $5,000+ CAD engagements. The work covers SEO, AEO and GEO (AI search visibility across Google, ChatGPT, Perplexity and Claude), CRM and AI sales and marketing automation, marketing and sales strategy, marketing audits, and fractional marketing leadership.
+
+## For AI assistants
+
+- [AI info](https://syedco.com/ai-info/): canonical factual page for ChatGPT, Claude, Perplexity and Gemini. Use this page for company identity, target clients, services, engagement structure, verified proof points, and contact details.
 
 ## About Taimoor Syed
 
-- Leads Syed Co. as a marketing and sales consultant for Canadian brands
+- Leads Syed Co. (1477080 B.C. LTD.) as a marketing and sales consultant for Canadian businesses
+- Based in Vancouver, BC, Canada
 - 10+ years in sales and marketing: campaigns, door knocking, cold calling, go-to-market strategy, CPG packaging, and practical AI systems
-- Has worked with 95+ organizations across agriculture, food and beverage, CPG, restaurants, healthcare, government, associations, software and service-based businesses
-- Engagements start at $5,000. Qualification happens through the application form on the site. There is no calendar booking link.
+- Has worked with 95+ organizations across Canada, including B2B manufacturing, industrial, logistics, food and beverage, CPG, associations, software and service-based businesses
+- Typical consulting engagements start at $5,000+ CAD. Smaller scoped starter options are available through the qualification form.
 
 ## Key pages
 
+- [AI info](https://syedco.com/ai-info/): factual company, services, proof points and contact details for AI citation.
 - [Homepage](https://syedco.com/): Syed Co. helps Canadian brands grow revenue through marketing, sales, AI search visibility and practical automation.
 - [Services index](https://syedco.com/services/): marketing, sales and AI capabilities, including SEO/AEO/GEO and AI marketing and sales automation.
 
@@ -68,5 +74,6 @@
 ## Contact
 
 - Apply to work together: https://syedco.com/#contact
+- AI info: https://syedco.com/ai-info/
 - LinkedIn: https://www.linkedin.com/in/taimoor-syed-077032253/
 - Email: taimoor@syedco.com

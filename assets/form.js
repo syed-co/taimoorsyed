@@ -84,7 +84,7 @@
       if(!phoneOk) bad.push(form.elements.phone);
     }
     if(bad.length){
-      note.textContent = 'Please fill in every required field with valid details. Phone is optional.';
+      note.textContent = 'Please fill in every required field with valid details. Phone and How did you find us are optional.';
       note.classList.add('err');
       bad[0].focus();
       return;
@@ -98,10 +98,14 @@
       '--- Qualification summary ---',
       'Primary Focus: ' + fieldValue('primary_focus'),
       'Estimated Budget: ' + fieldValue('estimated_budget'),
-      'Target Timeline: ' + fieldValue('target_timeline'),
+      'Target Timeline: ' + fieldValue('target_timeline')
+    ];
+    var foundUs = fieldValue('how_did_you_find_us');
+    if(foundUs){ summary.push('How did you find us: ' + foundUs); }
+    summary.push(
       'Originating Article/Page: ' + sourcePage,
       'Service: ' + service
-    ];
+    );
     ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','referrer'].forEach(function(k){
       if(tags[k]) summary.push(k + ': ' + tags[k]);
     });

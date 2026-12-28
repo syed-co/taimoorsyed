@@ -14,20 +14,17 @@ A static site (plain HTML, no build step). Everything lives in `index.html`, wit
 - `llms.txt`, `robots.txt` and `sitemap.xml` are for search engines and AI tools
 - `vercel.json` sets caching and security headers
 
-## 1. Set up the contact form (Formspree)
+## 1. Contact form (HubSpot)
 
-The form is already wired up. It just needs your Formspree form ID.
+The contact form on the homepage and every service page is the existing Syed Co. HTML form. `assets/form.js` submits it to HubSpot Forms API v3. There is no HubSpot iframe.
 
-1. Go to formspree.io and make a free account.
-2. Click **New Form**, name it something like "Syed Co. contact", and set the email to `taimoor@syedco.com`.
-3. Formspree gives you a form URL that looks like `https://formspree.io/f/abcdwxyz`. Copy it.
-4. Open `assets/form.js` and replace `YOUR_FORM_ID` near the top with the ID from your URL (the part after `/f/`). That one file runs the form on every page, so there's only one place to change.
-5. In the same file, set `BOOKING_URL` to your booking link (Calendly, Cal.com or a Google Calendar appointment page). Every "Book a call" button on the site then opens it. Until you do, those buttons jump to the contact form.
-6. Submit one test message from the live site. Formspree will email you to confirm the address the first time, so check your inbox.
+1. Portal ID: `343982561`
+2. Form GUID: `39e4faef-0c36-4407-8a45-55ac469f03d8`
+3. Endpoint: `https://api-na3.hsforms.com/submissions/v3/integration/submit/343982561/39e4faef-0c36-4407-8a45-55ac469f03d8`
+4. `BOOKING_URL` stays empty. "Book a call" buttons jump to the qualification form. After submit, visitors land on `/thanks/` and Taimoor replies by email.
+5. Article links can include `?source=<slug>`. The form stores that source and appends qualification answers to the HubSpot `message` field so they show up in the submission and the notification email.
 
-Until the ID is added, the form falls back to opening a pre-filled email, so nothing breaks in the meantime.
-
-Worth doing in Formspree's settings: restrict the form to your domain (syedco.com) so nobody else can use your endpoint. The free plan has a monthly submission limit, so check their pricing page if you expect a lot of traffic.
+Submit one test from the live site after deploy and confirm the contact appears in HubSpot and the notification email arrives at `taimoor@syedco.com`.
 
 ## 2. Put it on GitHub
 

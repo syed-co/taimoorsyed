@@ -1,18 +1,15 @@
 (function(){
-  // 1) Put your Formspree form URL here (the part after /f/ is your form ID).
-  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
-  // 2) Put your booking link here (Calendly, Cal.com, Google Calendar appointment page, etc.).
-  //    Until you do, "Book a call" buttons jump to the contact form instead.
+  // HubSpot Forms API v3 (na3). Custom HTML form, no iframe embed.
+  var HUBSPOT_ENDPOINT = 'https://api-na3.hsforms.com/submissions/v3/integration/submit/343982561/39e4faef-0c36-4407-8a45-55ac469f03d8';
+  // Leave empty. Leads qualify through the form, then Taimoor replies by email.
   var BOOKING_URL = '';
 
-  var PLACEHOLDER = 'YOUR' + '_FORM_ID'; // leave this line alone
-
-  // Booking buttons
+  // Booking buttons stay pointed at the qualification form unless a booking URL is set.
   Array.prototype.forEach.call(document.querySelectorAll('[data-book]'), function(a){
-    if(BOOKING_URL){ a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; }
+    if(BOOKING_URL){ a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-book-only]'), function(a){
-    if(BOOKING_URL){ a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
+    if(BOOKING_URL){ a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.hidden = false; }
   });
 
   // Sticky mobile button
@@ -22,13 +19,28 @@
     window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   }
 
-  // Remember ad and campaign tags so leads can be traced to the ad that sent them
+  function cookieValue(name){
+    var parts = ('; ' + document.cookie).split('; ' + name + '=');
+    if(parts.length < 2) return '';
+    return decodeURIComponent(parts.pop().split(';').shift() || '');
+  }
+
+  function articleSlugFromPath(path){
+    var m = String(path || '').match(/^\/insights\/([^\/]+)\/?$/);
+    return m ? m[1] : '';
+  }
+
+  // Remember ad, campaign, and article source tags so leads can be traced.
   var TRACK = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'];
   var tags = {};
   try {
     var qs = new URLSearchParams(window.location.search);
     TRACK.forEach(function(k){ if(qs.get(k)){ sessionStorage.setItem('sc_' + k, qs.get(k)); } });
     TRACK.forEach(function(k){ var v = sessionStorage.getItem('sc_' + k); if(v){ tags[k] = v; } });
+    if(qs.get('source')){ sessionStorage.setItem('sc_source', qs.get('source')); }
+    var pathSlug = articleSlugFromPath(window.location.pathname);
+    if(pathSlug){ sessionStorage.setItem('sc_source', pathSlug); }
+    var source = sessionStorage.getItem('sc_source'); if(source){ tags.source = source; }
     if(!sessionStorage.getItem('sc_ref') && document.referrer){ sessionStorage.setItem('sc_ref', document.referrer); }
     var ref = sessionStorage.getItem('sc_ref'); if(ref){ tags.referrer = ref; }
   } catch(e) {}
@@ -37,58 +49,111 @@
   if(!form || !note) return;
   if(form.elements.source_page){ form.elements.source_page.value = window.location.href; }
 
+  function fieldValue(name){
+    var el = form.elements[name];
+    if(!el) return '';
+    return String(el.value || '').trim();
+  }
+
+  function isEmail(v){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     note.className = 'form-note full';
+
+    if(form.elements._gotcha && form.elements._gotcha.value){
+      return;
+    }
+
+    var required = ['firstname','lastname','email','company','website','jobtitle','company_size','annualrevenue','primary_focus','estimated_budget','target_timeline','message'];
     var bad = [];
-    Array.prototype.forEach.call(form.elements, function(el){
-      if(!el.name || el.name.charAt(0) === '_' || el.type === 'submit' || el.type === 'hidden' || el.name === 'service' || el.name === 'source_page') return;
-      var ok = el.value.trim() !== '' && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+    required.forEach(function(name){
+      var el = form.elements[name];
+      if(!el) return;
+      var val = String(el.value || '').trim();
+      var ok = val !== '' && (name !== 'email' || isEmail(val));
       el.classList.toggle('bad', !ok);
       if(!ok) bad.push(el);
     });
-    var digits = form.elements.phone.value.replace(/\D/g,'');
-    if(digits.length < 7 && bad.indexOf(form.elements.phone) < 0){ form.elements.phone.classList.add('bad'); bad.push(form.elements.phone); }
+    if(form.elements.phone){
+      var phoneVal = String(form.elements.phone.value || '').trim();
+      var phoneOk = phoneVal === '' || phoneVal.replace(/\D/g,'').length >= 7;
+      form.elements.phone.classList.toggle('bad', !phoneOk);
+      if(!phoneOk) bad.push(form.elements.phone);
+    }
     if(bad.length){
-      note.textContent = 'Please fill in every field with valid details.';
+      note.textContent = 'Please fill in every required field with valid details. Phone is optional.';
       note.classList.add('err');
       bad[0].focus();
       return;
     }
-    var v = function(n){ return form.elements[n].value.trim(); };
-    var service = form.elements.service ? form.elements.service.value : 'General';
-    var btn = form.querySelector('button[type="submit"]');
 
-    // Until the Formspree ID is added, fall back to a pre-filled email.
-    if(FORMSPREE_ENDPOINT.indexOf(PLACEHOLDER) > -1){
-      var subject = 'Website inquiry from ' + v('first_name') + ' ' + v('last_name') + ' (' + v('business_name') + ')';
-      var body = ['Service: ' + service, 'First name: ' + v('first_name'), 'Last name: ' + v('last_name'), 'Business email: ' + v('email'), 'Business name: ' + v('business_name'), 'Website / social: ' + v('website'), 'Phone: ' + v('phone'), 'Annual revenue: ' + v('revenue'), 'Page: ' + window.location.href, '', 'Message:', v('message')].join('\n');
-      window.location.href = 'mailto:taimoor@syedco.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      note.textContent = 'Your email app should open with everything filled in. Just hit send. If nothing opens, email me at taimoor@syedco.com.';
-      note.classList.add('ok');
-      return;
+    var service = form.elements.service ? form.elements.service.value : 'General';
+    var sourcePage = tags.source || fieldValue('source_page') || window.location.href;
+    var summary = [
+      fieldValue('message'),
+      '',
+      '--- Qualification summary ---',
+      'Primary Focus: ' + fieldValue('primary_focus'),
+      'Estimated Budget: ' + fieldValue('estimated_budget'),
+      'Target Timeline: ' + fieldValue('target_timeline'),
+      'Originating Article/Page: ' + sourcePage,
+      'Service: ' + service
+    ];
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','referrer'].forEach(function(k){
+      if(tags[k]) summary.push(k + ': ' + tags[k]);
+    });
+
+    var hutk = cookieValue('hubspotutk');
+    var context = {
+      pageUri: window.location.href,
+      pageName: document.title
+    };
+    if(hutk) context.hutk = hutk;
+
+    var payload = {
+      fields: [
+        { objectTypeId: '0-1', name: 'firstname', value: fieldValue('firstname') },
+        { objectTypeId: '0-1', name: 'lastname', value: fieldValue('lastname') },
+        { objectTypeId: '0-1', name: 'email', value: fieldValue('email') },
+        { objectTypeId: '0-1', name: 'company', value: fieldValue('company') },
+        { objectTypeId: '0-1', name: 'website', value: fieldValue('website') },
+        { objectTypeId: '0-1', name: 'jobtitle', value: fieldValue('jobtitle') },
+        { objectTypeId: '0-1', name: 'company_size', value: fieldValue('company_size') },
+        { objectTypeId: '0-1', name: 'annualrevenue', value: fieldValue('annualrevenue') },
+        { objectTypeId: '0-1', name: 'message', value: summary.join('\n') }
+      ],
+      context: context
+    };
+    if(fieldValue('phone')){
+      payload.fields.splice(3, 0, { objectTypeId: '0-1', name: 'phone', value: fieldValue('phone') });
     }
 
-    var data = new FormData(form);
-    Object.keys(tags).forEach(function(k){ data.append(k, tags[k]); });
+    var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.style.opacity = '0.6';
     note.textContent = 'Sending...';
-    fetch(FORMSPREE_ENDPOINT, { method:'POST', body:data, headers:{ 'Accept':'application/json' } })
+
+    fetch(HUBSPOT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
       .then(function(res){
         if(!res.ok){ throw new Error('bad response'); }
-        // Conversion events (work if you add Google Tag Manager or Google Analytics later)
         try {
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event:'generate_lead', lead_service:service, lead_page:window.location.pathname });
+          window.dataLayer.push({ event:'generate_lead', lead_service:service, lead_page:window.location.pathname, lead_source: tags.source || '' });
           if(typeof window.gtag === 'function'){ window.gtag('event','generate_lead',{ lead_service:service }); }
         } catch(e) {}
         form.reset();
-        note.textContent = 'Thanks, your message is in. Taking you to the next step...';
+        note.textContent = 'Thanks, your details are in. Taking you to the next step...';
         note.classList.add('ok');
         setTimeout(function(){ window.location.href = '/thanks/?service=' + encodeURIComponent(service); }, 400);
       })
       .catch(function(){
-        note.textContent = 'Something went wrong sending that. Please try again, or email me at taimoor@syedco.com.';
+        note.innerHTML = 'Something went wrong sending that. Please try again, or email me at <a href="mailto:taimoor@syedco.com">taimoor@syedco.com</a>.';
         note.classList.add('err');
         btn.disabled = false; btn.style.opacity = '';
       });

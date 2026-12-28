@@ -11,7 +11,9 @@ A static site (plain HTML, no build step). Everything lives in `index.html`, wit
 - `insights/` holds the articles. Each one lives in its own folder as `index.html`
 - `assets/site.css` is the master copy of the shared styles. The Services and Insights pages carry a copy of it inside each page, so they still look right on their own
 - `favicon.png` is the browser tab icon
+- `ai-info/index.html` is the factual page for AI assistants at `https://syedco.com/ai-info/`
 - `llms.txt`, `robots.txt` and `sitemap.xml` are for search engines and AI tools
+- `14a017f8630ddd5c91dbeb9cb9be4c92.txt` is the IndexNow key file. After deploy, ping updated URLs with `scripts/indexnow-ping.sh`
 - `vercel.json` sets caching and security headers
 
 ## 1. Contact form (HubSpot)

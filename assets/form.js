@@ -84,7 +84,7 @@
       if(!phoneOk) bad.push(form.elements.phone);
     }
     if(bad.length){
-      note.textContent = 'Please fill in every required field with valid details. Phone and How did you find us are optional.';
+      note.textContent = 'Please fill in every required field with valid details. Phone, How did you find us, and the AI prompt are optional.';
       note.classList.add('err');
       bad[0].focus();
       return;
@@ -102,6 +102,8 @@
     ];
     var foundUs = fieldValue('how_did_you_find_us');
     if(foundUs){ summary.push('How did you find us: ' + foundUs); }
+    var aiPrompt = fieldValue('ai_prompt');
+    if(aiPrompt){ summary.push('AI prompt: ' + aiPrompt); }
     summary.push(
       'Originating Article/Page: ' + sourcePage,
       'Service: ' + service

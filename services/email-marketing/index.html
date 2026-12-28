@@ -541,28 +541,63 @@
         <input type="hidden" name="service" value="Email marketing and automation">
         <input type="hidden" name="source_page" value="">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" aria-hidden="true">
-        <div><label for="f-first">First Name</label><input id="f-first" name="first_name" type="text" autocomplete="given-name" required></div>
-        <div><label for="f-last">Last Name</label><input id="f-last" name="last_name" type="text" autocomplete="family-name" required></div>
+        <div><label for="f-first">First Name</label><input id="f-first" name="firstname" type="text" autocomplete="given-name" required></div>
+        <div><label for="f-last">Last Name</label><input id="f-last" name="lastname" type="text" autocomplete="family-name" required></div>
         <div><label for="f-email">Business Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
-        <div><label for="f-biz">Business Name</label><input id="f-biz" name="business_name" type="text" autocomplete="organization" required></div>
-        <div><label for="f-site">Company Website / Social</label><input id="f-site" name="website" type="text" placeholder="yourcompany.com or @handle" required></div>
-        <div class="full"><label for="f-rev">Company Annual Revenue</label>
-          <select id="f-rev" name="revenue" required>
+        <div><label for="f-phone">Phone Number (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="f-biz">Company Name</label><input id="f-biz" name="company" type="text" autocomplete="organization" required></div>
+        <div><label for="f-site">Company Website</label><input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required></div>
+        <div class="full"><label for="f-role">Role / Job Title</label><input id="f-role" name="jobtitle" type="text" autocomplete="organization-title" required></div>
+        <div><label for="f-size">Company Size</label>
+          <select id="f-size" name="company_size" required>
             <option value="" disabled selected>Select a range</option>
-            <option>$0-$250k</option>
-            <option>$250k-$500k</option>
-            <option>$500k-$1M</option>
-            <option>$1M-$5M</option>
-            <option>$5M-$10M</option>
-            <option>$10M-$25M</option>
-            <option>$25M-$50M</option>
-            <option>$50M+</option>
+            <option>Solo</option>
+            <option>2 to 10</option>
+            <option>11 to 50</option>
+            <option>51 to 200</option>
+            <option>200+</option>
           </select>
         </div>
-        <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="What are you working on, and where are you stuck?" required></textarea></div>
-        <div class="full"><button type="submit" class="btn btn-light">Send Message →</button></div>
-        <p class="form-note full" id="formNote" role="status">All fields are required.</p>
+        <div><label for="f-rev">Annual Revenue (CAD)</label>
+          <select id="f-rev" name="annualrevenue" required>
+            <option value="" disabled selected>Select a range</option>
+            <option>Under $500k</option>
+            <option>$500k to $2M</option>
+            <option>$2M to $10M</option>
+            <option>$10M+</option>
+          </select>
+        </div>
+        <div class="full"><label for="f-focus">Primary Focus</label>
+          <select id="f-focus" name="primary_focus" required>
+            <option value="" disabled selected>Select a focus</option>
+            <option>AI Search &amp; SEO</option>
+            <option>AI Implementation &amp; Automation</option>
+            <option>Fractional Marketing Leadership</option>
+            <option>Canadian Product Launch</option>
+            <option>Marketing Audit</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div><label for="f-budget">Estimated Budget (CAD)</label>
+          <select id="f-budget" name="estimated_budget" required>
+            <option value="" disabled selected>Select a range</option>
+            <option>$5,000 to $10,000</option>
+            <option>$10,000 to $25,000</option>
+            <option>$25,000 to $50,000</option>
+            <option>$50,000+</option>
+          </select>
+        </div>
+        <div><label for="f-time">Target Timeline</label>
+          <select id="f-time" name="target_timeline" required>
+            <option value="" disabled selected>Select a timeline</option>
+            <option>Immediately</option>
+            <option>Next 30 days</option>
+            <option>Next 90 days</option>
+          </select>
+        </div>
+        <div class="full"><label for="f-msg">Main Bottleneck / Goal</label><textarea id="f-msg" name="message" rows="4" placeholder="What is stuck, and what would a good outcome look like?" required></textarea></div>
+        <div class="full"><button type="submit" class="btn btn-light">Request a fit check →</button></div>
+        <p class="form-note full" id="formNote" role="status">Phone is optional. Everything else is required. I review each submission and reply by email.</p>
         <p class="form-alt full">Prefer email? <a href="mailto:taimoor@syedco.com">taimoor@syedco.com</a></p>
       </form>
     </div>

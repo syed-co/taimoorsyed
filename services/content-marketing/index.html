@@ -605,9 +605,23 @@
           </select>
         </div>
         <div class="full"><label for="f-msg">Main Bottleneck / Goal</label><textarea id="f-msg" name="message" rows="4" placeholder="What is stuck, and what would a good outcome look like?" required></textarea></div>
-        <div class="full"><label for="f-find">How did you find us?</label><input id="f-find" name="how_did_you_find_us" type="text" placeholder="If an AI tool like ChatGPT or Perplexity, what did you ask?"></div>
+        <div class="full"><label for="f-find">How did you find us?</label>
+          <select id="f-find" name="how_did_you_find_us">
+            <option value="">Select an option</option>
+            <option>Google search</option>
+            <option>ChatGPT</option>
+            <option>Claude</option>
+            <option>Perplexity</option>
+            <option>Gemini</option>
+            <option>Other AI tool</option>
+            <option>LinkedIn</option>
+            <option>Referral</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="full"><label for="f-ai-prompt">If you used an AI tool, what did you ask it?</label><input id="f-ai-prompt" name="ai_prompt" type="text" placeholder="e.g. best AI consultant for manufacturers in BC"></div>
         <div class="full"><button type="submit" class="btn btn-light">Apply to work together →</button></div>
-        <p class="form-note full" id="formNote" role="status">Phone and How did you find us are optional. Everything else is required. I review each submission and reply by email.</p>
+        <p class="form-note full" id="formNote" role="status">Phone, How did you find us, and the AI prompt are optional. Everything else is required. I review each submission and reply by email.</p>
         <p class="form-alt full">Prefer email? <a href="mailto:taimoor@syedco.com">taimoor@syedco.com</a></p>
       </form>
     </div>
@@ -746,6 +760,7 @@
         <a href="/#help">How I Help</a>
         <a href="/services/">Services</a>
         <a href="/insights/">Insights</a>
+        <a href="/ai-info/">AI info</a>
         <a href="https://www.linkedin.com/in/taimoor-syed-077032253/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>

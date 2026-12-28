@@ -21,7 +21,7 @@ The contact form on the homepage and every service page is the existing Syed Co.
 1. Portal ID: `343982561`
 2. Form GUID: `39e4faef-0c36-4407-8a45-55ac469f03d8`
 3. Endpoint: `https://api-na3.hsforms.com/submissions/v3/integration/submit/343982561/39e4faef-0c36-4407-8a45-55ac469f03d8`
-4. `BOOKING_URL` stays empty. "Request a fit check" buttons jump to the qualification form. After submit, visitors land on `/thanks/` and Taimoor replies by email.
+4. `BOOKING_URL` stays empty. "Apply to work together" buttons jump to the qualification form. After submit, visitors land on `/thanks/` and Taimoor replies by email.
 5. Article links can include `?source=<slug>`. The form stores that source and appends qualification answers to the HubSpot `message` field so they show up in the submission and the notification email.
 
 Submit one test from the live site after deploy and confirm the contact appears in HubSpot and the notification email arrives at `taimoor@syedco.com`.
@@ -65,7 +65,7 @@ New sites usually take a few days to a few weeks to show up. Searching your own 
 
 ## Running ads to the service pages
 
-Every service page works as a landing page: the form sits at the top, there are repeated "Request a fit check" buttons, and a sticky button appears on phones.
+Every service page works as a landing page: the form sits at the top, there are repeated "Apply to work together" buttons, and a sticky button appears on phones.
 
 - Send ad traffic to the specific page, such as `https://syedco.com/services/paid-advertising/`, so the ad and page match.
 - Add UTM tags to your ad links (for example `?utm_source=google&utm_medium=cpc&utm_campaign=seo-test`). The site saves them, along with Google and Facebook click IDs, and attaches them to the form submission so you can see which ad produced each lead.

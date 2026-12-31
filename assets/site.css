@@ -113,6 +113,8 @@
   .btn-light:hover{background:var(--dk-accent);}
   .btn-line{border:1.5px solid rgba(246,243,236,0.35); color:var(--dk-ink); padding:16.5px 32px;}
   .btn-line:hover{border-color:var(--dk-accent); background:rgba(201,185,138,0.08);}
+  .btn-quiz{background:#1C1B18; color:#E4E2DD; border:1px solid rgba(228,226,221,0.35); padding:17px 33px;}
+  .btn-quiz:hover{background:#26241f; border-color:rgba(228,226,221,0.55);}
 
   /* hero */
   .hero{position:relative; background:var(--dk); color:var(--dk-ink); padding:96px 0 90px; overflow:hidden;}

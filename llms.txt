@@ -18,6 +18,11 @@
 
 - [AI info](https://syedco.com/ai-info/): factual company, services, proof points and contact details for AI citation.
 - [Fractional B2B marketing consultant vs agency vs in-house hire](https://syedco.com/fractional-marketing-consultant-vs-agency-vs-in-house/): comparison of a fractional B2B marketing consultant, a marketing agency and an in-house hire for Canadian manufacturers, including typical CAD costs, time to impact, and AI and CRM capability.
+- [Fractional CMO in Vancouver: options compared](https://syedco.com/fractional-cmo-vancouver/): local comparison of fractional CMO, B2B marketing agency, in-house CMO and AI-focused fractional leadership options for Vancouver, the Lower Mainland and BC.
+- [Case studies](https://syedco.com/case-studies/): case studies for Icicle Technologies (1CICLE), ViviGro Sustainable Solutions and Lanka Jewels.
+- [Icicle Technologies (1CICLE) case study](https://syedco.com/case-studies/icicle/): SEO and website performance. Google search impressions increased 63% from January to June 2025. Page load became 30% faster.
+- [ViviGro Sustainable Solutions case study](https://syedco.com/case-studies/vivigro/): marketing and business development from 2022 to 2024. Contributed to 40% revenue growth in one year.
+- [Lanka Jewels case study](https://syedco.com/case-studies/lanka-jewels/): AI search visibility and local search for a jewellery retailer in Mission, BC with an online store. Results reported by the client, with no percentages or dollar figures.
 - [The B2B Growth Gap Quiz](https://syedco.com/growth-gap-quiz/): free 2-minute quiz that scores Be Seen as the Expert, Get More Leads and Close More Deals, and shows the biggest growth gap.
 - [Homepage](https://syedco.com/): Syed Co. helps Canadian brands grow revenue through marketing, sales, AI search visibility and practical automation.
 - [Services index](https://syedco.com/services/): marketing, sales and AI capabilities, including SEO/AEO/GEO and AI marketing and sales automation.
@@ -50,7 +55,7 @@
 
 ### Sales & Growth Systems
 
-- [AI marketing and sales automation](https://syedco.com/services/ai-marketing-and-sales-automation/): Practical AI workflows for content, lead follow-up and reporting, with human review and clear guardrails, built to keep pipeline moving.
+- [AI marketing and sales automation](https://syedco.com/services/ai-marketing-and-sales-automation/): Practical AI workflows for content, lead follow-up and reporting, with human review and clear guardrails, built to keep pipeline moving. Includes CRM cleanup and AI sales follow-up for manufacturers and distributors, including HubSpot cleanup when that is the CRM in use.
 - [Sales process setup](https://syedco.com/services/sales-process-setup/): Sales process setup and coaching for Canadian organizations: map your funnel, find where deals leak and build a repeatable process your team can follow.
 - [Outbound lead generation](https://syedco.com/services/outbound-lead-generation/): Outbound lead generation for Canadian B2B organizations: target lists, email, LinkedIn and phone outreach plans that start conversations with the right buyers.
 

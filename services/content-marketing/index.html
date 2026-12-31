@@ -209,16 +209,65 @@
   /* header */
   header{position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); transition:box-shadow .3s;}
   header.scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,0.35);}
-  nav{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto;}
+  nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px; max-width:1180px; margin:0 auto;}
   .logo-mark{height:28px; width:auto; filter:var(--logo-filter);}
-  .nav-links{display:flex; gap:30px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;}
-  .nav-links a{text-decoration:none; opacity:0.72; transition:opacity .2s,color .2s; position:relative;}
-  .nav-links a::after{content:""; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:var(--accent); transition:width .25s;}
-  .nav-links a:hover{opacity:1;}
-  .nav-links a:hover::after{width:100%;}
-  .nav-cta{background:var(--btn-bg); color:var(--btn-fg); font-weight:800; font-size:13px; padding:11px 22px; border-radius:999px; text-decoration:none; text-transform:uppercase; letter-spacing:0.03em; white-space:nowrap; transition:transform .2s;}
+  .nav-links{display:flex; align-items:center; gap:28px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;}
+  .nav-item{position:relative;}
+  .nav-top{display:flex; align-items:center; gap:2px;}
+  .nav-links .nav-top > a, .nav-links > a{text-decoration:none; opacity:0.72; transition:opacity .2s,color .2s; position:relative;}
+  .nav-links .nav-top > a::after, .nav-links > a::after{content:""; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:var(--accent); transition:width .25s;}
+  .nav-links .nav-top > a:hover, .nav-links > a:hover, .nav-item:hover .nav-top > a, .nav-item:focus-within .nav-top > a{opacity:1;}
+  .nav-links .nav-top > a:hover::after, .nav-links > a:hover::after, .nav-item:hover .nav-top > a::after, .nav-item:focus-within .nav-top > a::after{width:100%;}
+  .nav-caret{display:inline-block; width:0; height:0; margin-left:6px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid currentColor; opacity:0.7; transform:translateY(-1px);}
+  .nav-sub-toggle{display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border:0; background:transparent; color:inherit; cursor:pointer; border-radius:8px; opacity:0.72;}
+  .nav-sub-toggle:hover, .nav-item:hover .nav-sub-toggle, .nav-item:focus-within .nav-sub-toggle{opacity:1;}
+  .nav-sub-toggle:focus-visible, .nav-toggle:focus-visible, .nav-links a:focus-visible, .nav-cta:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .nav-dropdown{display:none; position:absolute; top:calc(100% + 16px); left:0; min-width:240px; padding:14px 10px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 40px -22px rgba(0,0,0,0.4); z-index:80;}
+  .nav-dropdown::before{content:""; position:absolute; left:0; right:0; top:-16px; height:16px;}
+  .nav-dropdown a{display:block; padding:11px 14px; border-radius:10px; text-decoration:none; text-transform:none; letter-spacing:0; font-size:14px; font-weight:600; line-height:1.35; opacity:0.86;}
+  .nav-dropdown a:hover, .nav-dropdown a:focus-visible{opacity:1; background:var(--bg-2);}
+  .nav-dropdown-wide{min-width:460px; display:none; grid-template-columns:1fr 1fr; gap:2px 8px;}
+  .nav-item.align-end .nav-dropdown{left:auto; right:0;}
+  .nav-cta{background:var(--btn-bg); color:var(--btn-fg); font-weight:800; font-size:13px; padding:11px 22px; border-radius:999px; text-decoration:none; text-transform:uppercase; letter-spacing:0.03em; white-space:nowrap; transition:transform .2s; flex:none;}
   .nav-cta:hover{transform:translateY(-2px);}
-  @media (max-width:860px){.nav-links{display:none;}}
+  .nav-toggle{display:none; width:44px; height:44px; padding:0; border:0; background:transparent; color:var(--ink); cursor:pointer; border-radius:10px; flex:none; align-items:center; justify-content:center;}
+  .nav-toggle span{display:block; width:18px; height:2px; background:currentColor; position:relative;}
+  .nav-toggle span::before, .nav-toggle span::after{content:""; position:absolute; left:0; width:18px; height:2px; background:currentColor;}
+  .nav-toggle span::before{top:-6px;}
+  .nav-toggle span::after{top:6px;}
+  @media (min-width:861px){
+    .nav-item.has-sub:hover .nav-dropdown, .nav-item.has-sub:focus-within .nav-dropdown, .nav-item.has-sub.is-open .nav-dropdown{display:flex; flex-direction:column;}
+    .nav-item.has-sub:hover .nav-dropdown-wide, .nav-item.has-sub:focus-within .nav-dropdown-wide, .nav-item.has-sub.is-open .nav-dropdown-wide{display:grid;}
+    .nav-item.has-sub.is-dismissed .nav-dropdown, .nav-item.has-sub.is-dismissed .nav-dropdown-wide{display:none;}
+  }
+  @media (max-width:860px){
+    header nav{flex-wrap:wrap; padding:12px 16px;}
+    header nav > a:first-child{margin-right:auto;}
+    .nav-cta{font-size:11px; padding:10px 12px; letter-spacing:0.02em; order:2;}
+    .nav-toggle{order:3;}
+    .nav-links{order:4;}
+    html.js .nav-toggle{display:inline-flex;}
+    html.js .nav-links{display:none;}
+    html.js header.nav-open .nav-links{display:flex;}
+    .nav-links{display:flex; flex-direction:column; align-items:stretch; gap:6px; width:100%; padding:8px 0 12px; max-height:min(72vh, 640px); overflow:auto;}
+    .nav-item{width:100%;}
+    .nav-top{justify-content:space-between; width:100%;}
+    .nav-links .nav-top > a{padding:10px 4px; opacity:1;}
+    .nav-links .nav-top > a::after{display:none;}
+    .nav-caret{margin-left:0;}
+    html.js .nav-sub-toggle{display:inline-flex; width:40px; height:40px;}
+    .nav-item.has-sub.is-open .nav-caret{transform:rotate(180deg);}
+    html:not(.js) .nav-sub-toggle{display:none;}
+    .nav-dropdown, .nav-dropdown-wide{display:flex; flex-direction:column; position:static; min-width:0; width:100%; padding:4px 0 10px 8px; border:0; border-radius:0; box-shadow:none; background:transparent;}
+    html.js .nav-item.has-sub:not(.is-open) .nav-dropdown{display:none;}
+    .nav-dropdown a{padding:10px 12px;}
+  }
+  @media (max-width:375px){
+    header nav{padding:10px 12px; gap:8px;}
+    .logo-mark{height:24px;}
+    .nav-cta{font-size:10px; padding:9px 10px;}
+  }
+
 
   /* buttons */
   .btn{display:inline-block; font-weight:800; font-size:15px; padding:18px 34px; border-radius:999px; text-decoration:none; text-transform:uppercase; letter-spacing:0.03em; transition:transform .2s,background .2s,border-color .2s;}
@@ -519,16 +568,68 @@
 <body>
 <div class="progress" id="progress"></div>
 <header id="header">
-  <nav>
+  <nav aria-label="Primary">
     <a href="/" aria-label="Syed Co. home"><img class="logo-mark" src="/images/syed-logo-dark.png" width="763" height="236" alt="Syed Co."></a>
-    <div class="nav-links">
-      <a href="/#experience">Experience</a>
-      <a href="/#about">About</a>
-      <a href="/#help">How I Help</a>
-      <a href="/services/">Services</a>
-      <a href="/insights/">Insights</a>
-      <a href="/growth-gap-quiz/">Growth Gap Quiz</a>
-      <a href="/?source=nav#contact">Contact</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    <div class="nav-links" id="site-menu">
+      <div class="nav-item has-sub">
+        <div class="nav-top">
+          <a href="/services/">Services</a>
+          <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-services" aria-label="Services menu"><span class="nav-caret" aria-hidden="true"></span></button>
+        </div>
+        <div class="nav-dropdown nav-dropdown-wide" id="nav-services">
+          <a href="/services/">All services</a>
+          <a href="/services/seo-aeo-geo-ai-search-visibility/">SEO, AEO and GEO</a>
+          <a href="/services/ai-marketing-and-sales-automation/">AI automation</a>
+          <a href="/services/content-marketing/">Content marketing</a>
+          <a href="/services/website-design/">Website design</a>
+          <a href="/services/brand-strategy/">Brand strategy</a>
+          <a href="/services/campaign-strategy/">Campaign strategy</a>
+          <a href="/services/paid-advertising/">Paid advertising</a>
+          <a href="/services/social-media-marketing/">Social media</a>
+          <a href="/services/email-marketing/">Email marketing</a>
+          <a href="/services/video-and-photo-production/">Video and photo</a>
+          <a href="/services/go-to-market-strategy/">Go-to-market</a>
+          <a href="/services/marketing-audit/">Marketing audit</a>
+          <a href="/services/fractional-marketing-leadership/">Fractional leadership</a>
+          <a href="/services/sales-process-setup/">Sales process</a>
+          <a href="/services/outbound-lead-generation/">Outbound leads</a>
+          <a href="/fractional-cmo-vancouver/">Fractional CMO in Vancouver</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <div class="nav-top">
+          <a href="/case-studies/">Results</a>
+          <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-results" aria-label="Results menu"><span class="nav-caret" aria-hidden="true"></span></button>
+        </div>
+        <div class="nav-dropdown" id="nav-results">
+          <a href="/case-studies/">All case studies</a>
+          <a href="/case-studies/icicle/">Icicle</a>
+          <a href="/case-studies/vivigro/">ViviGro</a>
+          <a href="/case-studies/lanka-jewels/">Lanka Jewels</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub align-end">
+        <div class="nav-top">
+          <a href="/insights/">Insights</a>
+          <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-insights" aria-label="Insights menu"><span class="nav-caret" aria-hidden="true"></span></button>
+        </div>
+        <div class="nav-dropdown" id="nav-insights">
+          <a href="/insights/">All insights</a>
+          <a href="/growth-gap-quiz/">Growth Gap Quiz</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub align-end">
+        <div class="nav-top">
+          <a href="/#about">About</a>
+          <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-about" aria-label="About menu"><span class="nav-caret" aria-hidden="true"></span></button>
+        </div>
+        <div class="nav-dropdown" id="nav-about">
+          <a href="/#about">About</a>
+          <a href="/#experience">Experience</a>
+          <a href="/#help">How I Help</a>
+        </div>
+      </div>
     </div>
     <a class="nav-cta" href="https://www.linkedin.com/in/taimoor-syed-077032253/" target="_blank" rel="noopener">Connect on LinkedIn</a>
   </nav>
@@ -746,6 +847,7 @@
   </div>
 </section>
 <div class="sticky-cta" id="stickyCta"><a class="btn btn-light" data-book href="#lead-form">Apply to work together</a></div>
+<script src="/assets/nav.js" defer></script>
 <script src="/assets/form.js" defer></script>
 </main>
 <footer>

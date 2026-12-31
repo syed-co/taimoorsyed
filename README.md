@@ -8,6 +8,7 @@ A static site (plain HTML, no build step). Everything lives in `index.html`, wit
 - `images/` holds the logos, headshot and photos
 - `services/` holds the services overview and one page for each service. Every page has the contact form, and each submission is tagged with the service and the page it came from
 - `assets/form.js` runs the contact form on every page
+- `assets/nav.js` runs the header dropdowns and mobile menu
 - `insights/` holds the articles. Each one lives in its own folder as `index.html`
 - `assets/site.css` is the master copy of the shared styles. The Services and Insights pages carry a copy of it inside each page, so they still look right on their own
 - `favicon.png` is the browser tab icon

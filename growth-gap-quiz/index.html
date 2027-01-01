@@ -836,13 +836,8 @@
       html += '<p class="priority-note">You said <strong>'+esc(r.priority.toLowerCase())+'</strong> matters most right now.' + (r.priorityPillar !== r.weak ? ' Your answers point to '+PILLARS[r.weak]+' as the biggest gap, so that\'s where I\'d start.' : '') + '</p>';
     }
     html += '<h3>What it means</h3><p>'+esc(c.m)+'</p><h3>Fixes to start with</h3><ul>'+c.f.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
-    if (r.weak==='leads'){
-      html += '<div class="ai-check"><h3>Free AI Search Visibility Check</h3><p>I show you, side by side with your competitors, how you appear in Google, ChatGPT, Perplexity and Gemini.</p><a class="btn" href="/?source=quiz-ai-check#contact">Get a free AI Search Visibility Check</a><p style="font-size:12px;margin-top:10px">No rankings or AI mentions are guaranteed.</p></div>';
-    }
     html += '<div class="proof-line"><span>Proof</span>'+esc(c.proof)+'</div>';
-    html += '<h3>Your next step</h3><p>Every engagement starts with a Growth Gap Report, delivered within 14 days of access plus one onboarding call.</p>';
     html += '<div class="result-cta"><a class="btn btn-dark" href="/?source=quiz-'+r.weak+'#contact">Apply to work together</a><a class="btn btn-outline" href="mailto:taimoor@syedco.com">Email taimoor@syedco.com</a></div>';
-    html += '<div class="shared-lines"><span><strong>All you give me is access and one call. I handle the rest.</strong></span><span>Guarantee: If the Growth Gap Report doesn\'t show you opportunities worth more than what you paid for it, I\'ll refund the onboarding stage.</span><span>I take on a maximum of 5 new clients per quarter.</span></div>';
     html += '<button type="button" class="restart" id="restartBtn">Retake the quiz</button></div>';
     card.innerHTML = html;
     document.getElementById('restartBtn').addEventListener('click', function(){ answers = new Array(Q.length).fill(null); step = 0; renderQuestion(); focusTop(); });

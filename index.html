@@ -1018,13 +1018,18 @@
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // scroll reveals
+  // scroll reveals (nav.js skips this when the flag is already set)
+  window.__syedcoRevealInit = true;
   var targets = document.querySelectorAll('.reveal, .statement');
   if('IntersectionObserver' in window && !reduce){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    },{threshold:0.15, rootMargin:'0px 0px -6% 0px'});
-    targets.forEach(function(el){ io.observe(el); });
+    try {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      },{threshold:0.15, rootMargin:'0px 0px -6% 0px'});
+      targets.forEach(function(el){ io.observe(el); });
+    } catch (err) {
+      targets.forEach(function(el){ el.classList.add('in'); });
+    }
   } else {
     targets.forEach(function(el){ el.classList.add('in'); });
   }

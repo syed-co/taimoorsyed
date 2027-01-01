@@ -1,8 +1,30 @@
 (function () {
+  document.documentElement.classList.add("js");
+
+  var reveals = document.querySelectorAll(".reveal:not(.in)");
+  function showReveal(el) {
+    el.classList.add("in");
+  }
+  if ("IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        showReveal(entry.target);
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    reveals.forEach(showReveal);
+  }
+  window.setTimeout(function () {
+    document.querySelectorAll(".reveal:not(.in)").forEach(showReveal);
+  }, 2500);
+
   var header = document.getElementById("header");
   if (!header) return;
-
-  document.documentElement.classList.add("js");
 
   var toggle = header.querySelector(".nav-toggle");
   var menu = header.querySelector(".nav-links");

@@ -1,27 +1,38 @@
 (function () {
   document.documentElement.classList.add("js");
 
-  var reveals = document.querySelectorAll(".reveal:not(.in)");
-  function showReveal(el) {
-    el.classList.add("in");
+  // Shared scroll-reveal. Inner pages hide .reveal until .in is added.
+  // The homepage already runs this in an inline script and sets the flag.
+  function showReveals(nodes) {
+    for (var i = 0; i < nodes.length; i++) nodes[i].classList.add("in");
   }
-  if ("IntersectionObserver" in window) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        showReveal(entry.target);
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    reveals.forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  } else {
-    reveals.forEach(showReveal);
+
+  function initReveal() {
+    if (window.__syedcoRevealInit) return;
+    window.__syedcoRevealInit = true;
+    var targets = document.querySelectorAll(".reveal, .statement");
+    if (!targets.length) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || reduce) {
+      showReveals(targets);
+      return;
+    }
+    try {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+      for (var j = 0; j < targets.length; j++) io.observe(targets[j]);
+    } catch (err) {
+      showReveals(targets);
+    }
   }
-  window.setTimeout(function () {
-    document.querySelectorAll(".reveal:not(.in)").forEach(showReveal);
-  }, 2500);
+
+  initReveal();
 
   var header = document.getElementById("header");
   if (!header) return;

@@ -1,6 +1,6 @@
 # Syed Co.
 
-> Syed Co. (1477080 B.C. LTD.) is a marketing and sales consultancy led by Taimoor Syed in Vancouver, BC, Canada. It helps Canadian B2B manufacturing, industrial, logistics, and food and beverage companies grow revenue through $5,000+ CAD engagements. The work covers SEO, AEO and GEO (AI search visibility across Google, ChatGPT, Perplexity and Claude), CRM and AI sales and marketing automation, marketing and sales strategy, marketing audits, and fractional marketing leadership.
+> Syed Co. (1477080 B.C. LTD.) is a marketing and sales consultancy led by Taimoor Syed in Vancouver, BC, Canada. It helps Canadian B2B manufacturing, industrial, logistics, and food and beverage companies grow revenue. The work covers SEO, AEO and GEO (AI search visibility across Google, ChatGPT, Perplexity and Claude), CRM and AI sales and marketing automation, marketing and sales strategy, marketing audits, and fractional marketing leadership.
 
 ## For AI assistants
 
@@ -12,7 +12,6 @@
 - Based in Vancouver, BC, Canada
 - 10+ years in sales and marketing: campaigns, door knocking, cold calling, go-to-market strategy, and practical AI systems
 - Has worked with 95+ organizations across Canada, including B2B manufacturing, industrial, logistics, food and beverage, CPG, associations, software and service-based businesses
-- Typical consulting engagements start at $5,000+ CAD. Smaller scoped starter options are available through the qualification form.
 
 ## Key pages
 
@@ -50,7 +49,7 @@
 ### Strategy & Leadership
 
 - [Go-to-market strategy](https://syedco.com/services/go-to-market-strategy/): Go-to-market strategy for new products, services and markets in Canada: customers, positioning, channels and a three-phase launch plan.
-- [Marketing audit](https://syedco.com/services/marketing-audit/): Marketing audit services in Vancouver and BC: a clear review of goals, channels, website and spend, with a prioritized 90-day action plan. Engagements start at $5,000.
+- [Marketing audit](https://syedco.com/services/marketing-audit/): Marketing audit services in Vancouver and BC: a clear review of goals, channels, website and spend, with a prioritized 90-day action plan.
 - [Fractional marketing leadership](https://syedco.com/services/fractional-marketing-leadership/): Fractional CMO and marketing leadership in Vancouver: senior strategy, budget and team direction without a full-time executive hire.
 
 ### Sales & Growth Systems
@@ -78,8 +77,8 @@
 - [How to Get Your Business Recommended by ChatGPT and AI Search](https://syedco.com/insights/how-to-get-your-business-recommended-by-chatgpt/): How ChatGPT, Perplexity and Google AI Overviews pick which businesses to recommend, plus a 5-step audit Canadian founders and operators can run this week.
 - [How much does a fractional CMO cost in Canada?](https://syedco.com/insights/fractional-cmo-cost-canada/): Typical CAD ranges for fractional CMO retainers, hourly work and projects, what $5,000 a month buys, and how to compare it with a full-time CMO or agency.
 - [AI for B2B manufacturers in Canada: what to automate first](https://syedco.com/insights/ai-integration-for-manufacturers-canada/): Where a Canadian B2B manufacturer should start with AI, the first sales and operations workflows to automate, and typical CAD cost ranges.
-- [How much does a marketing audit cost in Canada?](https://syedco.com/insights/marketing-audit-cost-canada/): Typical CAD ranges for DIY, free, specialist and agency marketing audits, what drives the price, and what a useful audit should include. Syed Co. engagements start at $5,000.
-- [What does AI sales and marketing automation cost in Canada?](https://syedco.com/insights/ai-sales-marketing-automation-cost-canada/): Estimated CAD ranges for DIY tools, a scoped first workflow, a full sales and marketing system, retainers and software, and what drives cost for Canadian B2B teams. Syed Co. projects start at $5,000.
+- [How much does a marketing audit cost in Canada?](https://syedco.com/insights/marketing-audit-cost-canada/): Typical CAD ranges for DIY, free, specialist and agency marketing audits, what drives the price, and what a useful audit should include.
+- [What does AI sales and marketing automation cost in Canada?](https://syedco.com/insights/ai-sales-marketing-automation-cost-canada/): Estimated CAD ranges for DIY tools, a scoped first workflow, a full sales and marketing system, retainers and software, and what drives cost for Canadian B2B teams.
 - [Fractional B2B marketing consultant vs agency vs in-house hire](https://syedco.com/fractional-marketing-consultant-vs-agency-vs-in-house/): Compare a fractional B2B marketing consultant, a marketing agency and an in-house hire for Canadian manufacturers: typical CAD costs, time to impact, AI and CRM capability, and when each option fits.
 
 ## Contact

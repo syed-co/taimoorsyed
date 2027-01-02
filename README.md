@@ -16,6 +16,7 @@ A static site (plain HTML, no build step). Everything lives in `index.html`, wit
 - `llms.txt`, `robots.txt` and `sitemap.xml` are for search engines and AI tools
 - `14a017f8630ddd5c91dbeb9cb9be4c92.txt` is the IndexNow key file. After deploy, ping updated URLs with `scripts/indexnow-ping.sh`
 - `vercel.json` sets caching and security headers
+- Every HTML page loads Google Analytics 4 (`G-L0WGVXGYR5`) in `<head>`, plus Vercel Web Analytics and Speed Insights before `</body>`
 
 ## 1. Contact form (HubSpot)
 
@@ -61,7 +62,7 @@ New sites usually take a few days to a few weeks to show up. Searching your own 
 ## Adding a new article
 
 1. Copy one of the folders inside `insights/` and rename it. The folder name becomes the web address, so keep it short and lowercase with hyphens (for example `insights/my-new-article/`).
-2. Open its `index.html` and change the title, description, canonical address (the `<link rel="canonical">` line), the dates in the structured data, and the article text.
+2. Open its `index.html` and change the title, description, canonical address (the `<link rel="canonical">` line), the dates in the structured data, and the article text. Keep the Google Analytics snippet in `<head>` and the Vercel Analytics snippets before `</body>`.
 3. Add a card for it to `insights/index.html` and the "Insights" section of the main `index.html`.
 4. Add the new address to `sitemap.xml` and `llms.txt`.
 5. Commit to GitHub. After it deploys, paste the new address into Google Search Console's URL Inspection and click Request indexing.
@@ -73,7 +74,7 @@ Every service page works as a landing page: the form sits at the top, there are 
 - Send ad traffic to the specific page, such as `https://syedco.com/services/paid-advertising/`, so the ad and page match.
 - Add UTM tags to your ad links (for example `?utm_source=google&utm_medium=cpc&utm_campaign=seo-test`). The site saves them, along with Google and Facebook click IDs, and attaches them to the form submission so you can see which ad produced each lead.
 - After a successful submission, visitors land on `/thanks/`. Use that page as your conversion in Google Ads or Meta. The page is set to noindex so it stays out of search results.
-- The form also sends a `generate_lead` event once you add Google Tag Manager or Google Analytics.
+- The form also sends a `generate_lead` event through Google Analytics (`window.gtag`) after a successful submission.
 
 ## Adding or editing a service page
 
